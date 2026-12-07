@@ -410,7 +410,7 @@ AI agents such as ioBroker.pi-agent read it before they use the adapter.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.8.5
 
 - The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one (issue #19)
 

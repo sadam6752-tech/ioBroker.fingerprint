@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "fingerprint",
-    "version": "0.8.4",
+    "version": "0.8.5",
     "news": {
+      "0.8.5": {
+        "en": "The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one",
+        "de": "Das Webhook-Token lässt sich wieder bearbeiten: eigenes eingeben (mindestens 16 Zeichen) oder das Feld leeren und speichern für ein neues zufälliges",
+        "ru": "Webhook-токен снова можно редактировать: введите свой (не менее 16 символов) или очистите поле и сохраните, чтобы получить новый случайный",
+        "pt": "O token do webhook pode voltar a ser editado: introduza o seu (pelo menos 16 caracteres) ou limpe o campo e guarde para obter um novo aleatório",
+        "nl": "Het webhook-token kan weer bewerkt worden: voer een eigen token in (minstens 16 tekens) of maak het veld leeg en sla op voor een nieuw willekeurig token",
+        "fr": "Le jeton du webhook est de nouveau modifiable : saisissez le vôtre (au moins 16 caractères) ou videz le champ et enregistrez pour en obtenir un nouveau aléatoire",
+        "it": "Il token del webhook è di nuovo modificabile: inserisci il tuo (almeno 16 caratteri) oppure svuota il campo e salva per ottenerne uno nuovo casuale",
+        "es": "El token del webhook vuelve a ser editable: introduce el tuyo (al menos 16 caracteres) o vacía el campo y guarda para obtener uno nuevo aleatorio",
+        "pl": "Token webhooka można znów edytować: wpisz własny (co najmniej 16 znaków) albo wyczyść pole i zapisz, aby otrzymać nowy losowy",
+        "uk": "Webhook-токен знову можна редагувати: введіть свій (щонайменше 16 символів) або очистьте поле і збережіть, щоб отримати новий випадковий",
+        "zh-cn": "Webhook 令牌可以重新编辑：输入您自己的令牌（至少 16 个字符），或清空该字段并保存以获取新的随机令牌"
+      },
       "0.8.4": {
         "en": "Backup and restore by states for scripts (control.backup, control.restore, info.lastResult); a restore can take the backup of another instance over, to roll the fingers out to further sensors of the same model; the adapter answers help for AI agents",
         "de": "Backup und Wiederherstellung über Datenpunkte für Skripte (control.backup, control.restore, info.lastResult); eine Wiederherstellung kann das Backup einer anderen Instanz übernehmen, um die Abdrücke auf weitere Sensoren gleichen Typs auszurollen; der Adapter beantwortet help für KI-Agenten",
@@ -80,19 +93,6 @@
         "pl": "Hasło administratora i token webhook są teraz przechowywane w postaci zaszyfrowanej (encryptedNative). Wartości zapisane jawnym tekstem są szyfrowane automatycznie przy pierwszym uruchomieniu; instancja uruchamia się ponownie jeden raz.",
         "uk": "Пароль адміністратора та webhook-токен тепер зберігаються зашифрованими (encryptedNative). Значення, збережені відкритим текстом, шифруються автоматично під час першого запуску; інстанс один раз перезапускається.",
         "zh-cn": "管理员密码和 webhook 令牌现在以加密方式存储（encryptedNative）。以明文存储的值会在首次启动时自动加密；实例会重启一次。"
-      },
-      "0.7.12": {
-        "en": "Security and stability: webhook token no longer appears in error messages, backup file is private (0600), invalid finger IDs are ignored, device names are sanitized, rejected requests are logged rate-limited, removed unused getWebhookInfo command, webhook start is retried if the port is busy, quotes in names are validated in the admin UI.",
-        "de": "Sicherheit und Stabilitaet: Webhook-Token erscheint nicht mehr in Fehlermeldungen, Backup-Datei ist privat (0600), ungueltige Finger-IDs werden ignoriert, Geraetenamen werden bereinigt, abgelehnte Anfragen werden gedrosselt geloggt, ungenutzter Befehl getWebhookInfo entfernt, Webhook-Start wird bei belegtem Port wiederholt, Anfuehrungszeichen in Namen werden in der Admin-Oberflaeche geprueft.",
-        "ru": "Безопасность и стабильность: webhook-токен больше не попадает в сообщения об ошибках, файл резервной копии закрыт (0600), недопустимые ID отпечатков игнорируются, имена устройств очищаются, отклонённые запросы логируются с ограничением частоты, удалена неиспользуемая команда getWebhookInfo, запуск webhook повторяется при занятом порте, кавычки в именах проверяются в админке.",
-        "fr": "Securite et stabilite : le jeton webhook n'apparait plus dans les messages d'erreur, le fichier de sauvegarde est prive (0600), les ID d'empreinte invalides sont ignores, les noms sont nettoyes, les requetes refusees sont journalisees avec limitation, commande getWebhookInfo inutilisee supprimee, demarrage du webhook repete si le port est occupe, guillemets dans les noms verifies dans l'interface admin.",
-        "it": "Sicurezza e stabilita: il token webhook non compare piu nei messaggi di errore, il file di backup e privato (0600), gli ID impronta non validi vengono ignorati, i nomi vengono puliti, le richieste rifiutate vengono registrate con limitazione, comando getWebhookInfo inutilizzato rimosso, avvio del webhook ripetuto se la porta e occupata, virgolette nei nomi verificate nell'interfaccia admin.",
-        "es": "Seguridad y estabilidad: el token del webhook ya no aparece en los mensajes de error, el archivo de copia de seguridad es privado (0600), se ignoran los ID de huella no validos, se limpian los nombres, las solicitudes rechazadas se registran con limite, comando getWebhookInfo sin usar eliminado, el inicio del webhook se reintenta si el puerto esta ocupado, las comillas en los nombres se validan en la interfaz de admin.",
-        "pl": "Bezpieczenstwo i stabilnosc: token webhook nie pojawia sie juz w komunikatach bledow, plik kopii zapasowej jest prywatny (0600), nieprawidlowe ID odciskow sa ignorowane, nazwy sa oczyszczane, odrzucone zadania sa logowane z ograniczeniem, usunieto nieuzywane polecenie getWebhookInfo, start webhook jest ponawiany gdy port jest zajety, cudzyslowy w nazwach sa sprawdzane w interfejsie admin.",
-        "pt": "Seguranca e estabilidade: o token do webhook ja nao aparece nas mensagens de erro, o ficheiro de backup e privado (0600), IDs de impressao digital invalidos sao ignorados, os nomes sao limpos, pedidos rejeitados sao registados com limite, comando getWebhookInfo nao utilizado removido, o arranque do webhook e repetido se a porta estiver ocupada, aspas nos nomes sao validadas na interface admin.",
-        "nl": "Beveiliging en stabiliteit: het webhooktoken verschijnt niet meer in foutmeldingen, het back-upbestand is privé (0600), ongeldige vinger-ID's worden genegeerd, apparaatnamen worden opgeschoond, geweigerde verzoeken worden beperkt gelogd, ongebruikt commando getWebhookInfo verwijderd, start van de webhook wordt herhaald als de poort bezet is, aanhalingstekens in namen worden in de admin-UI gecontroleerd.",
-        "uk": "Безпека та стабільність: webhook-токен більше не потрапляє в повідомлення про помилки, файл резервної копії приватний (0600), недійсні ID відбитків ігноруються, імена очищаються, відхилені запити логуються з обмеженням частоти, видалено невикористану команду getWebhookInfo, запуск webhook повторюється при зайнятому порті, лапки в іменах перевіряються в адмінці.",
-        "zh-cn": "安全与稳定性：webhook 令牌不再出现在错误消息中，备份文件为私有（0600），忽略无效的指纹 ID，清理设备名称，被拒绝的请求限速记录，移除未使用的 getWebhookInfo 命令，端口被占用时重试启动 webhook，在管理界面中校验名称中的引号。"
       }
     },
     "titleLang": {

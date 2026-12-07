@@ -1,6 +1,6 @@
 {
   "name": "iobroker.fingerprint",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Control and monitor the ESP32-based FingerprintDoorbell via HTTP",
   "author": {
     "name": "sadam6752-tech",
