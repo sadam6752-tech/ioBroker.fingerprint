@@ -118,7 +118,9 @@ Communication is authenticated in both directions:
 - **Adapter → device** (status poll, reboot, touch ring): HTTP Basic Auth using the
   configured Admin User / Admin Password.
 - **Device → adapter** (match/ring webhooks): a shared **webhook token**. The token is
-  auto-generated on first start and shown in the instance settings. Requests without a
+  auto-generated on first start and shown in the instance settings. You can enter your
+  own token (at least 16 characters) or clear the field and save for a new random one;
+  after a change, update the webhook URLs in the device. Requests without a
   valid token (via `token` query parameter or `X-Auth-Token` header) are rejected with
   HTTP 401. Optionally, enable *"Accept webhooks only from the device IP"* to also reject
   requests from any other host.
@@ -407,6 +409,10 @@ AI agents such as ioBroker.pi-agent read it before they use the adapter.
 - **Enroll from adapter, LED ring, `info.wifiRssi`** require **v0.9.4**.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one (issue #19)
 
 ### 0.8.4
 

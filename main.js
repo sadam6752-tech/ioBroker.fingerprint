@@ -1864,6 +1864,12 @@ class Fingerprint extends utils.Adapter {
     async _ensureWebhookToken() {
         let token = (this.config.webhookToken || '').trim();
         if (token) {
+            if (token.length < 16) {
+                // the admin refuses it; a value set another way still works, but is easy to guess
+                this.log.warn(
+                    'The webhook token is shorter than 16 characters. Clear it in the settings for a new random one.',
+                );
+            }
             return token;
         }
         token = crypto.randomBytes(24).toString('hex');
