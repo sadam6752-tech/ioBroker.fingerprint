@@ -28,6 +28,7 @@ const {
     validateBackupContent,
 } = require('./lib/backup-store');
 const { helpAnswer } = require('./lib/agent-help');
+const { answerWhenDoneOrPending, getBackupsAnswer, unknownCommandAnswer } = require('./lib/standard-commands');
 
 /** Name of the mount point of the storage folder, in the eleven admin languages. */
 const STORAGE_NAME = {
@@ -612,6 +613,28 @@ class Fingerprint extends utils.Adapter {
             return;
         }
 
+        if (obj.command === 'device.startBackup') {
+            // shared command catalog (family device): like backupFingerprints, answered in the catalog's shape
+            const running = this._createBackup('manual').then(async outcome => {
+                await this._setLastResult('backup', outcome);
+                return outcome;
+            });
+            const answer = await answerWhenDoneOrPending(
+                running,
+                (fn, ms) => this.setTimeout(fn, ms),
+                timer => this.clearTimeout(timer),
+            );
+            this.sendTo(obj.from, obj.command, answer, obj.callback);
+            return;
+        }
+
+        if (obj.command === 'device.getBackups') {
+            // shared command catalog (family device): the backups in the storage folder, newest first
+            const backups = await this._listStoredBackups();
+            this.sendTo(obj.from, obj.command, getBackupsAnswer(backups, this._storageId()), obj.callback);
+            return;
+        }
+
         if (obj.command === 'testRemoteBackup') {
             // an empty password field means the saved password, but only for the saved server
             const form = obj.message && typeof obj.message === 'object' ? obj.message : {};
@@ -689,6 +712,10 @@ class Fingerprint extends utils.Adapter {
                 obj.callback,
             );
             return;
+        }
+
+        if (obj.callback) {
+            this.sendTo(obj.from, obj.command, unknownCommandAnswer(obj.command), obj.callback);
         }
     }
 
@@ -1036,17 +1063,18 @@ class Fingerprint extends utils.Adapter {
     async _doBackup(kind) {
         const client = this._makeEspClient();
         if (!client) {
-            return { ok: false, message: 'Device IP not configured (save settings first)' };
+            return { ok: false, message: 'Device IP not configured (save settings first)', reason: 'NOT_CONNECTED' };
         }
         let backup;
         try {
             backup = await client.getBackup();
         } catch (err) {
-            return { ok: false, message: `Backup failed: ${err.message}` };
+            const reason = /time ?out/i.test(String(err && err.message)) ? 'TIMEOUT' : 'NOT_CONNECTED';
+            return { ok: false, message: `Backup failed: ${err.message}`, reason };
         }
         const { ok, json, count } = backup;
         if (!ok) {
-            return { ok: false, message: 'Backup failed (device unreachable or empty)' };
+            return { ok: false, message: 'Backup failed (device unreachable or empty)', reason: 'NOT_CONNECTED' };
         }
         if (kind === 'auto' && count === 0) {
             // an empty sensor must not replace a good backup without anybody asking for it

@@ -24,6 +24,7 @@ describe('help for AI agents', () => {
         const write = COMMANDS.filter(c => c.write).map(c => c.command);
         assert.deepEqual(write.sort(), [
             'backupFingerprints',
+            'device.startBackup',
             'enrollFinger',
             'renameFinger',
             'restoreFingerprints',
@@ -37,6 +38,23 @@ describe('help for AI agents', () => {
         assert.match(HELP, /info\.lastResult/);
         assert.match(HELP, /identical sensor modules/);
         assert.doesNotMatch(HELP, /\d{4}-\d{2}-\d{2}T/);
+    });
+
+    it('marks the shared catalog commands with their standard name and keeps the old commands', () => {
+        const marked = COMMANDS.filter(c => c.standard);
+        assert.deepEqual(
+            marked.map(c => [c.command, c.standard, c.write]),
+            [
+                ['device.startBackup', 'device.startBackup', true],
+                ['device.getBackups', 'device.getBackups', false],
+            ],
+        );
+        for (const old of ['backupFingerprints', 'listBackups', 'restoreFingerprints']) {
+            const entry = COMMANDS.find(c => c.command === old);
+            assert.ok(entry, old);
+            assert.equal(entry.standard, undefined, old);
+        }
+        assert.match(HELP, /HELP\.md of ioBroker\.assistant/);
     });
 
     it('gives a copy, so a caller cannot change the list', () => {
