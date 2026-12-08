@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "fingerprint",
-    "version": "0.8.5",
+    "version": "0.8.6",
     "news": {
+      "0.8.6": {
+        "en": "Shared commands of the ioBroker.assistant catalog: device.startBackup and device.getBackups; unknown commands get an answer",
+        "de": "Gemeinsame Befehle des ioBroker.assistant-Katalogs: device.startBackup und device.getBackups; unbekannte Befehle erhalten eine Antwort",
+        "ru": "Общие команды каталога ioBroker.assistant: device.startBackup и device.getBackups; на неизвестные команды приходит ответ",
+        "pt": "Comandos partilhados do catálogo do ioBroker.assistant: device.startBackup e device.getBackups; comandos desconhecidos recebem uma resposta",
+        "nl": "Gedeelde opdrachten uit de catalogus van ioBroker.assistant: device.startBackup en device.getBackups; onbekende opdrachten krijgen een antwoord",
+        "fr": "Commandes partagées du catalogue d'ioBroker.assistant : device.startBackup et device.getBackups ; les commandes inconnues reçoivent une réponse",
+        "it": "Comandi condivisi del catalogo di ioBroker.assistant: device.startBackup e device.getBackups; i comandi sconosciuti ricevono una risposta",
+        "es": "Comandos compartidos del catálogo de ioBroker.assistant: device.startBackup y device.getBackups; los comandos desconocidos reciben una respuesta",
+        "pl": "Wspólne polecenia katalogu ioBroker.assistant: device.startBackup i device.getBackups; nieznane polecenia otrzymują odpowiedź",
+        "uk": "Спільні команди каталогу ioBroker.assistant: device.startBackup і device.getBackups; на невідомі команди надходить відповідь",
+        "zh-cn": "ioBroker.assistant 目录中的共享命令：device.startBackup 和 device.getBackups；未知命令也会得到回复"
+      },
       "0.8.5": {
         "en": "The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one",
         "de": "Das Webhook-Token lässt sich wieder bearbeiten: eigenes eingeben (mindestens 16 Zeichen) oder das Feld leeren und speichern für ein neues zufälliges",
@@ -80,19 +93,6 @@
         "pl": "Nowa karta Kopia zapasowa: automatyczna kopia odcisków (wyłączona, codziennie lub co tydzień) oraz kopiowanie każdej kopii zapasowej przez SFTP na serwer zewnętrzny (np. NAS) z testem połączenia, sprawdzaniem klucza hosta i usuwaniem starych kopii automatycznych. Hasło SFTP jest przechowywane w postaci zaszyfrowanej.",
         "uk": "Нова вкладка «Резервна копія»: автоматичне резервне копіювання відбитків (вимкнено, щодня або щотижня) і копіювання кожної резервної копії через SFTP на зовнішній сервер (наприклад, NAS) із перевіркою з’єднання, перевіркою ключа хоста та видаленням старих автоматичних копій. Пароль SFTP зберігається зашифрованим.",
         "zh-cn": "新增“备份”选项卡：指纹自动备份（关闭、每天或每周），并可通过 SFTP 将每次备份复制到外部服务器（例如 NAS），支持连接测试、主机密钥校验和清理旧的自动副本。SFTP 密码以加密方式存储。"
-      },
-      "0.7.13": {
-        "en": "Admin password and webhook token are now stored encrypted (encryptedNative). Values stored as plain text are encrypted automatically on the first start; the instance restarts once.",
-        "de": "Admin-Passwort und Webhook-Token werden jetzt verschlüsselt gespeichert (encryptedNative). Im Klartext gespeicherte Werte werden beim ersten Start automatisch verschlüsselt; die Instanz startet dabei einmal neu.",
-        "ru": "Пароль администратора и webhook-токен теперь хранятся в зашифрованном виде (encryptedNative). Значения, сохранённые открытым текстом, шифруются автоматически при первом запуске; инстанс один раз перезапускается.",
-        "pt": "A senha de administrador e o token do webhook passam a ser guardados encriptados (encryptedNative). Valores guardados em texto simples são encriptados automaticamente no primeiro arranque; a instância reinicia uma vez.",
-        "nl": "Beheerderswachtwoord en webhooktoken worden nu versleuteld opgeslagen (encryptedNative). Als platte tekst opgeslagen waarden worden bij de eerste start automatisch versleuteld; de instantie herstart één keer.",
-        "fr": "Le mot de passe administrateur et le jeton webhook sont désormais stockés chiffrés (encryptedNative). Les valeurs stockées en clair sont chiffrées automatiquement au premier démarrage ; l'instance redémarre une fois.",
-        "it": "La password di amministrazione e il token webhook vengono ora salvati cifrati (encryptedNative). I valori salvati in chiaro vengono cifrati automaticamente al primo avvio; l'istanza si riavvia una volta.",
-        "es": "La contraseña de administrador y el token del webhook se guardan ahora cifrados (encryptedNative). Los valores guardados en texto plano se cifran automáticamente en el primer inicio; la instancia se reinicia una vez.",
-        "pl": "Hasło administratora i token webhook są teraz przechowywane w postaci zaszyfrowanej (encryptedNative). Wartości zapisane jawnym tekstem są szyfrowane automatycznie przy pierwszym uruchomieniu; instancja uruchamia się ponownie jeden raz.",
-        "uk": "Пароль адміністратора та webhook-токен тепер зберігаються зашифрованими (encryptedNative). Значення, збережені відкритим текстом, шифруються автоматично під час першого запуску; інстанс один раз перезапускається.",
-        "zh-cn": "管理员密码和 webhook 令牌现在以加密方式存储（encryptedNative）。以明文存储的值会在首次启动时自动加密；实例会重启一次。"
       }
     },
     "titleLang": {

@@ -421,7 +421,7 @@ The adapter's own commands keep their answers.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.8.6
 
 - Shared command catalog of ioBroker.assistant (family `device`): `device.startBackup` and `device.getBackups`, marked with `standard` in `help`; an unknown command is answered with `reason: 'NOT_SUPPORTED'`
 
