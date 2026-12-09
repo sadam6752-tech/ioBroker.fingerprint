@@ -29,6 +29,7 @@ const {
 } = require('./lib/backup-store');
 const { helpAnswer } = require('./lib/agent-help');
 const { answerWhenDoneOrPending, getBackupsAnswer, unknownCommandAnswer } = require('./lib/standard-commands');
+const { configuredColors, ledConfigQuery, msUntilNextSwitch, usesLedConfig, wantedOff } = require('./lib/led-config');
 
 /** Name of the mount point of the storage folder, in the eleven admin languages. */
 const STORAGE_NAME = {
@@ -75,6 +76,9 @@ class Fingerprint extends utils.Adapter {
         this._webhookRetryTimer = null;
         this._webhookPortChecked = false;
         this._autoBackupTimer = null;
+        this._ledTimer = null;
+        this._ledWarned = false;
+        this._deviceLedOff = null; // ring dark on the device (firmware >= v0.9.5), null = unknown
         this._backupQueue = Promise.resolve();
         this._remoteQueue = Promise.resolve();
         this._lastActionTime = {};
@@ -144,6 +148,9 @@ class Fingerprint extends utils.Adapter {
             if (this.config.pollingEnabled) {
                 this._scheduleNextPoll();
             }
+            // LED colors set in the adapter, night mode, control.ledOff (firmware >= v0.9.5)
+            await this._syncLed(true);
+            this._scheduleLedSwitch();
         }
 
         // Initial fingerprint list sync
@@ -322,6 +329,10 @@ class Fingerprint extends utils.Adapter {
 
     async onUnload(callback) {
         try {
+            if (this._ledTimer) {
+                this.clearTimeout(this._ledTimer);
+                this._ledTimer = null;
+            }
             if (this._pollingTimer) {
                 this.clearTimeout(this._pollingTimer);
                 this._pollingTimer = null;
@@ -1643,6 +1654,11 @@ class Fingerprint extends utils.Adapter {
                 await this._applyLed();
                 break;
 
+            case 'ledOff':
+                await this.setStateAsync(id, { val: !!value, ack: true });
+                await this._syncLed(false);
+                break;
+
             case 'backup':
                 if (value) {
                     await this.setStateAsync(id, { val: false, ack: true });
@@ -1728,6 +1744,82 @@ class Fingerprint extends utils.Adapter {
         } catch (err) {
             this.log.error(`Enroll start failed: ${err.message}`);
         }
+    }
+
+    /**
+     * The value of control.ledOff (ring dark outside the night mode).
+     *
+     * @returns {Promise<boolean>} true = dark
+     */
+    async _manualLedOff() {
+        const state = await this.getStateAsync('control.ledOff');
+        return !!(state && state.val === true);
+    }
+
+    /**
+     * Bring the lasting LED configuration of the device (firmware >= v0.9.5) in line with the
+     * adapter: the flag `off` (night mode or control.ledOff) and, when `withColors` is set and the
+     * admin sets the colors, the colors of the states. Leaves the device alone when nothing of it is
+     * used. Never throws.
+     *
+     * @param {boolean} withColors also send the colors (on start)
+     * @returns {Promise<void>} resolves when done
+     */
+    async _syncLed(withColors) {
+        if (!this.esp || !(this.config.espIp || '').trim()) {
+            return;
+        }
+        const manualOff = await this._manualLedOff();
+        const off = wantedOff(this.config, manualOff, new Date());
+        const colors = withColors ? configuredColors(this.config) : null;
+        if (!colors && !usesLedConfig(this.config) && !manualOff && this._deviceLedOff !== true) {
+            return; // the device keeps its own LED settings
+        }
+        try {
+            const res = await this.esp.ledConfig(ledConfigQuery({ ...(colors || {}), off }));
+            if (res.ok) {
+                this._ledWarned = false;
+                this._deviceLedOff = res.config.off === true;
+                await this.setStateAsync('info.ledOff', { val: this._deviceLedOff, ack: true });
+                this.log.debug(`LED ring configuration sent: ${colors ? 'colors, ' : ''}off=${off}`);
+            } else if (res.status === 404) {
+                if (!this._ledWarned) {
+                    this._ledWarned = true;
+                    this.log.warn('LED colors, night mode and control.ledOff need firmware v0.9.5 or newer');
+                }
+            } else {
+                this.log.warn(`LED ring configuration failed (HTTP ${res.status})`);
+            }
+        } catch (err) {
+            this.log.warn(`LED ring configuration failed: ${err.message}`);
+        }
+    }
+
+    /**
+     * Timer of the night mode: switches the ring at the start and the end of the window (checked at
+     * least every hour, so a change of the clock does not shift it).
+     */
+    _scheduleLedSwitch() {
+        if (this._ledTimer) {
+            this.clearTimeout(this._ledTimer);
+            this._ledTimer = null;
+        }
+        if (this.config.ledNightEnabled !== true) {
+            return;
+        }
+        const ms = msUntilNextSwitch(new Date(), this.config.ledNightFrom, this.config.ledNightTo);
+        if (ms === null) {
+            this.log.warn('Night mode of the LED ring: enter two different times as HH:MM');
+            return;
+        }
+        this._ledTimer = this.setTimeout(
+            async () => {
+                this._ledTimer = null;
+                await this._syncLed(false);
+                this._scheduleLedSwitch();
+            },
+            Math.min(ms, 3600000),
+        );
     }
 
     /**
@@ -1850,6 +1942,14 @@ class Fingerprint extends utils.Adapter {
             }
             if (typeof status.wifiRssi === 'number') {
                 await this.setStateAsync('info.wifiRssi', { val: status.wifiRssi, ack: true });
+            }
+            if (typeof status.ledOff === 'boolean') {
+                // firmware >= v0.9.5: put the ring right when it differs (missed switch, device restored)
+                this._deviceLedOff = status.ledOff;
+                await this.setStateAsync('info.ledOff', { val: status.ledOff, ack: true });
+                if (status.ledOff !== wantedOff(this.config, await this._manualLedOff(), new Date())) {
+                    await this._syncLed(false);
+                }
             }
             if (typeof status.enrollState === 'number') {
                 const map = { 0: 'idle', 1: 'scanning', 2: 'success', 3: 'error' };
@@ -2163,7 +2263,7 @@ class Fingerprint extends utils.Adapter {
                 max: 3,
                 def: 1,
                 states: { 0: 'off', 1: 'on', 2: 'breathing', 3: 'flashing' },
-                desc: 'LED ring mode (firmware >= v0.9.4). Writing this applies control.ledColor.',
+                desc: 'LED ring mode (firmware >= v0.9.4). Writing this applies control.ledColor until the next touch.',
             },
             native: {},
         });
@@ -2265,6 +2365,34 @@ class Fingerprint extends utils.Adapter {
         await this.extendObjectAsync('enroll.message', {
             type: 'state',
             common: { name: 'Enrollment message', type: 'string', role: 'text', read: true, write: false, def: '' },
+            native: {},
+        });
+
+        // LED ring dark (firmware >= v0.9.5)
+        await this.extendObjectAsync('control.ledOff', {
+            type: 'state',
+            common: {
+                name: 'LED ring off',
+                type: 'boolean',
+                role: 'switch',
+                read: true,
+                write: true,
+                def: false,
+                desc: 'Keeps the LED ring dark in every state (firmware >= v0.9.5); the night mode of the settings wins',
+            },
+            native: {},
+        });
+        await this.extendObjectAsync('info.ledOff', {
+            type: 'state',
+            common: {
+                name: 'LED ring is off',
+                type: 'boolean',
+                role: 'indicator',
+                read: true,
+                write: false,
+                def: false,
+                desc: 'The ring is dark on the device (night mode or control.ledOff; firmware >= v0.9.5)',
+            },
             native: {},
         });
 

@@ -435,6 +435,295 @@
         }
       }
     },
+    "_tabLed": {
+      "type": "panel",
+      "label": "LED Ring",
+      "items": {
+        "_ledHeader": {
+          "type": "header",
+          "text": "LED colors",
+          "size": 3
+        },
+        "_ledInfo": {
+          "type": "staticText",
+          "text": "Needs firmware v0.9.5 or newer. By default the colors of the device's own settings page are kept. With \"Set by the adapter\" they are set here and sent to the device on every start.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "ledSource": {
+          "type": "select",
+          "label": "Colors of the ring",
+          "options": [
+            {
+              "value": "device",
+              "label": "Set on the device (keep its settings)"
+            },
+            {
+              "value": "adapter",
+              "label": "Set by the adapter"
+            }
+          ],
+          "default": "device",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "ledReadyColor": {
+          "type": "select",
+          "label": "Ready (waiting for a finger)",
+          "options": [
+            {
+              "value": 1,
+              "label": "Red"
+            },
+            {
+              "value": 2,
+              "label": "Blue"
+            },
+            {
+              "value": 3,
+              "label": "Purple"
+            },
+            {
+              "value": 4,
+              "label": "Green"
+            },
+            {
+              "value": 5,
+              "label": "Yellow"
+            },
+            {
+              "value": 6,
+              "label": "Cyan"
+            },
+            {
+              "value": 7,
+              "label": "White"
+            }
+          ],
+          "default": 2,
+          "disabled": "data.ledSource !== 'adapter'",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledReadyMode": {
+          "type": "select",
+          "label": "Ready: sequence",
+          "options": [
+            {
+              "value": 0,
+              "label": "LED off"
+            },
+            {
+              "value": 1,
+              "label": "Steady"
+            },
+            {
+              "value": 2,
+              "label": "Breathing"
+            },
+            {
+              "value": 3,
+              "label": "Flashing"
+            }
+          ],
+          "default": 2,
+          "disabled": "data.ledSource !== 'adapter'",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledScanColor": {
+          "type": "select",
+          "label": "Finger on the sensor (scan)",
+          "options": [
+            {
+              "value": 1,
+              "label": "Red"
+            },
+            {
+              "value": 2,
+              "label": "Blue"
+            },
+            {
+              "value": 3,
+              "label": "Purple"
+            },
+            {
+              "value": 4,
+              "label": "Green"
+            },
+            {
+              "value": 5,
+              "label": "Yellow"
+            },
+            {
+              "value": 6,
+              "label": "Cyan"
+            },
+            {
+              "value": 7,
+              "label": "White"
+            }
+          ],
+          "default": 1,
+          "disabled": "data.ledSource !== 'adapter'",
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledMatchColor": {
+          "type": "select",
+          "label": "Match",
+          "options": [
+            {
+              "value": 1,
+              "label": "Red"
+            },
+            {
+              "value": 2,
+              "label": "Blue"
+            },
+            {
+              "value": 3,
+              "label": "Purple"
+            },
+            {
+              "value": 4,
+              "label": "Green"
+            },
+            {
+              "value": 5,
+              "label": "Yellow"
+            },
+            {
+              "value": 6,
+              "label": "Cyan"
+            },
+            {
+              "value": 7,
+              "label": "White"
+            }
+          ],
+          "default": 3,
+          "disabled": "data.ledSource !== 'adapter'",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledNoMatchColor": {
+          "type": "select",
+          "label": "No match (doorbell)",
+          "options": [
+            {
+              "value": 1,
+              "label": "Red"
+            },
+            {
+              "value": 2,
+              "label": "Blue"
+            },
+            {
+              "value": 3,
+              "label": "Purple"
+            },
+            {
+              "value": 4,
+              "label": "Green"
+            },
+            {
+              "value": 5,
+              "label": "Yellow"
+            },
+            {
+              "value": 6,
+              "label": "Cyan"
+            },
+            {
+              "value": 7,
+              "label": "White"
+            }
+          ],
+          "default": 1,
+          "disabled": "data.ledSource !== 'adapter'",
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "_ledNightHeader": {
+          "type": "header",
+          "text": "Night mode",
+          "size": 3
+        },
+        "_ledNightInfo": {
+          "type": "staticText",
+          "text": "Keeps the ring dark between the two times (local time of the ioBroker host); errors and enrolling still show. At other times the state control.ledOff switches the ring off, e.g. from a script. Needs firmware v0.9.5 or newer.",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "ledNightEnabled": {
+          "type": "checkbox",
+          "label": "Ring off at night",
+          "default": false,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledNightFrom": {
+          "type": "text",
+          "label": "Off from (HH:MM)",
+          "default": "22:00",
+          "disabled": "!data.ledNightEnabled",
+          "validator": "!data.ledNightEnabled || /^([01]?\\d|2[0-3]):[0-5]\\d$/.test((data.ledNightFrom || '').trim())",
+          "validatorErrorText": "Time as HH:MM, e.g. 22:00",
+          "validatorNoSaveOnError": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        },
+        "ledNightTo": {
+          "type": "text",
+          "label": "On again at (HH:MM)",
+          "default": "06:00",
+          "disabled": "!data.ledNightEnabled",
+          "validator": "!data.ledNightEnabled || /^([01]?\\d|2[0-3]):[0-5]\\d$/.test((data.ledNightTo || '').trim())",
+          "validatorErrorText": "Time as HH:MM, e.g. 22:00",
+          "validatorNoSaveOnError": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 4,
+          "lg": 3,
+          "xl": 3
+        }
+      }
+    },
     "_tabBackup": {
       "type": "panel",
       "label": "Backup",

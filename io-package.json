@@ -217,7 +217,16 @@
     "remoteDirectory": "/backups/fingerprint",
     "remoteHostKey": "",
     "remoteKeep": 0,
-    "backupKeep": 7
+    "backupKeep": 7,
+    "ledSource": "device",
+    "ledReadyColor": 2,
+    "ledReadyMode": 2,
+    "ledScanColor": 1,
+    "ledMatchColor": 3,
+    "ledNoMatchColor": 1,
+    "ledNightEnabled": false,
+    "ledNightFrom": "22:00",
+    "ledNightTo": "06:00"
   },
   "encryptedNative": [
     "adminPassword",
