@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "fingerprint",
-    "version": "0.8.6",
+    "version": "0.8.7",
     "news": {
+      "0.8.7": {
+        "en": "LED ring (firmware v0.9.5): colors set in the adapter or kept from the device, night mode, control.ledOff",
+        "de": "LED-Ring (Firmware v0.9.5): Farben im Adapter festlegen oder vom Gerät übernehmen, Nachtmodus, control.ledOff",
+        "ru": "Светодиодное кольцо (прошивка v0.9.5): цвета задаются в адаптере или берутся с устройства, ночной режим, control.ledOff",
+        "pt": "Anel LED (firmware v0.9.5): cores definidas no adaptador ou mantidas do dispositivo, modo noturno, control.ledOff",
+        "nl": "LED-ring (firmware v0.9.5): kleuren instellen in de adapter of behouden van het apparaat, nachtmodus, control.ledOff",
+        "fr": "Anneau LED (firmware v0.9.5) : couleurs définies dans l'adaptateur ou conservées de l'appareil, mode nuit, control.ledOff",
+        "it": "Anello LED (firmware v0.9.5): colori impostati nell'adattatore o mantenuti dal dispositivo, modalità notte, control.ledOff",
+        "es": "Anillo LED (firmware v0.9.5): colores definidos en el adaptador o conservados del dispositivo, modo nocturno, control.ledOff",
+        "pl": "Pierścień LED (oprogramowanie v0.9.5): kolory ustawiane w adapterze lub zachowane z urządzenia, tryb nocny, control.ledOff",
+        "uk": "Світлодіодне кільце (прошивка v0.9.5): кольори задаються в адаптері або беруться з пристрою, нічний режим, control.ledOff",
+        "zh-cn": "LED 灯环（固件 v0.9.5）：在适配器中设置颜色或保留设备设置，夜间模式，control.ledOff"
+      },
       "0.8.6": {
         "en": "Shared commands of the ioBroker.assistant catalog: device.startBackup and device.getBackups; unknown commands get an answer",
         "de": "Gemeinsame Befehle des ioBroker.assistant-Katalogs: device.startBackup und device.getBackups; unbekannte Befehle erhalten eine Antwort",
@@ -80,19 +93,6 @@
         "pl": "Nowy folder magazynu na kopie zapasowe (pobieranie i przesyłanie w adminie w zakładce Pliki, uwzględniany w kopiach ioBroker), przywracanie wybranej kopii z wcześniejszą kopią bezpieczeństwa czujnika oraz przywracanie bezpośrednio z zewnętrznego serwera SFTP po nowej instalacji. Nowe ustawienie: liczba przechowywanych kopii automatycznych.",
         "uk": "Нова папка сховища для резервних копій (завантаження та вивантаження в адмінці в розділі «Файли», входить до резервних копій ioBroker), відновлення вибраної копії з попередньою страховою копією датчика та відновлення безпосередньо із зовнішнього SFTP-сервера після нової інсталяції. Нове налаштування: скільки автоматичних копій зберігати.",
         "zh-cn": "新增备份存储文件夹（可在 Admin 的“文件”中下载和上传，并随 ioBroker 备份一起保存），可恢复所选备份并预先保存传感器的安全副本，重新安装后还可直接从外部 SFTP 服务器恢复。新设置：保留的自动备份数。"
-      },
-      "0.8.0": {
-        "en": "New Backup tab: automatic fingerprint backup (off, daily or weekly) and a copy of every backup to an external server over SFTP (e.g. a NAS) with connection test, host key check and cleanup of old automatic copies. The SFTP password is stored encrypted.",
-        "de": "Neuer Reiter Backup: automatische Fingerabdruck-Sicherung (aus, täglich oder wöchentlich) und Kopie jeder Sicherung per SFTP auf einen externen Server (z. B. ein NAS) mit Verbindungstest, Prüfung des Host-Schlüssels und Aufräumen alter automatischer Kopien. Das SFTP-Passwort wird verschlüsselt gespeichert.",
-        "ru": "Новая вкладка «Резервная копия»: автоматическое резервное копирование отпечатков (выкл., ежедневно или еженедельно) и копирование каждой резервной копии по SFTP на внешний сервер (например, NAS) с проверкой соединения, проверкой ключа хоста и удалением старых автоматических копий. Пароль SFTP хранится в зашифрованном виде.",
-        "pt": "Novo separador Cópia de segurança: cópia automática das impressões digitais (desligada, diária ou semanal) e cópia de cada cópia de segurança para um servidor externo por SFTP (p. ex. um NAS) com teste de ligação, verificação da chave do anfitrião e limpeza de cópias automáticas antigas. A senha SFTP é guardada encriptada.",
-        "nl": "Nieuw tabblad Back-up: automatische vingerafdrukback-up (uit, dagelijks of wekelijks) en een kopie van elke back-up via SFTP naar een externe server (bijv. een NAS) met verbindingstest, controle van de hostsleutel en opruimen van oude automatische kopieën. Het SFTP-wachtwoord wordt versleuteld opgeslagen.",
-        "fr": "Nouvel onglet Sauvegarde : sauvegarde automatique des empreintes (désactivée, quotidienne ou hebdomadaire) et copie de chaque sauvegarde vers un serveur externe par SFTP (p. ex. un NAS) avec test de connexion, vérification de la clé d'hôte et nettoyage des anciennes copies automatiques. Le mot de passe SFTP est stocké chiffré.",
-        "it": "Nuova scheda Backup: backup automatico delle impronte (disattivato, giornaliero o settimanale) e copia di ogni backup su un server esterno via SFTP (ad es. un NAS) con test di connessione, verifica della chiave dell'host e pulizia delle vecchie copie automatiche. La password SFTP viene salvata cifrata.",
-        "es": "Nueva pestaña Copia de seguridad: copia automática de las huellas (desactivada, diaria o semanal) y copia de cada copia de seguridad a un servidor externo por SFTP (p. ej. un NAS) con prueba de conexión, verificación de la clave del host y limpieza de copias automáticas antiguas. La contraseña SFTP se guarda cifrada.",
-        "pl": "Nowa karta Kopia zapasowa: automatyczna kopia odcisków (wyłączona, codziennie lub co tydzień) oraz kopiowanie każdej kopii zapasowej przez SFTP na serwer zewnętrzny (np. NAS) z testem połączenia, sprawdzaniem klucza hosta i usuwaniem starych kopii automatycznych. Hasło SFTP jest przechowywane w postaci zaszyfrowanej.",
-        "uk": "Нова вкладка «Резервна копія»: автоматичне резервне копіювання відбитків (вимкнено, щодня або щотижня) і копіювання кожної резервної копії через SFTP на зовнішній сервер (наприклад, NAS) із перевіркою з’єднання, перевіркою ключа хоста та видаленням старих автоматичних копій. Пароль SFTP зберігається зашифрованим.",
-        "zh-cn": "新增“备份”选项卡：指纹自动备份（关闭、每天或每周），并可通过 SFTP 将每次备份复制到外部服务器（例如 NAS），支持连接测试、主机密钥校验和清理旧的自动副本。SFTP 密码以加密方式存储。"
       }
     },
     "titleLang": {

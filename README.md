@@ -442,7 +442,7 @@ The adapter's own commands keep their answers.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.8.7
 
 - LED ring (firmware v0.9.5): colors of the states set in the adapter (or kept from the device), night mode with two times, and `control.ledOff` to keep the ring dark from scripts (issue #21)
 
